@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculus & Linear Algebra — Step-by-Step Exam Presentation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#080c17; --card:#111829; --border:#233150; --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --indigo:#818cf8; --emerald:#34d399; --amber:#fbbf24; --rose:#fb7185; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif; height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; border-bottom:1px solid var(--border); background:#0b1120; }
+    .brand { font-weight:800; font-size:15px; letter-spacing:.6px; color:var(--cyan); }
+    .controls { display:flex; gap:10px; align-items:center; }
+    button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:600; font-size:13px; transition:.15s; }
+    button:hover { border-color:var(--cyan); color:var(--cyan); }
+    .stage { flex:1; position:relative; display:flex; align-items:center; justify-content:center; padding:28px 48px; background:radial-gradient(circle at 15% 15%, rgba(56,189,248,.08), transparent 40%), radial-gradient(circle at 85% 85%, rgba(129,140,248,.08), transparent 45%); }
+    .slide { display:none; width:100%; max-width:1120px; animation:fadeIn .25s ease; }
+    .slide.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+    .badge { display:inline-block; padding:5px 13px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; margin-bottom:12px; background:rgba(56,189,248,.14); color:var(--cyan); border:1px solid rgba(56,189,248,.4); }
+    .badge.amber { background:rgba(251,191,36,.14); color:var(--amber); border-color:rgba(251,191,36,.4); }
+    .badge.emerald { background:rgba(52,211,153,.14); color:var(--emerald); border-color:rgba(52,211,153,.4); }
+    .badge.indigo { background:rgba(129,140,248,.14); color:var(--indigo); border-color:rgba(129,140,248,.4); }
+    .badge.rose { background:rgba(251,113,133,.14); color:var(--rose); border-color:rgba(251,113,133,.4); }
+    h1 { font-size:40px; font-weight:800; letter-spacing:-.8px; margin-bottom:18px; line-height:1.15; }
+    h2 { font-size:22px; font-weight:700; margin-bottom:10px; color:var(--cyan); }
+    p, li { font-size:18px; line-height:1.65; color:#cbd5e1; }
+    ul { padding-left:22px; display:flex; flex-direction:column; gap:8px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-top:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px 24px; }
+    .card.highlight { border-color:var(--emerald); background:rgba(52,211,153,.07); }
+    .card.warn { border-color:var(--rose); background:rgba(251,113,133,.07); }
+    .mathbox { background:#0b1120; border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin:12px 0; text-align:center; font-size:20px; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:16px; }
+    th, td { border:1px solid var(--border); padding:10px 14px; text-align:center; }
+    th { background:#0f172a; color:var(--cyan); }
+    .notes { display:none; position:fixed; bottom:46px; left:50%; transform:translateX(-50%); width:min(960px,92vw); background:#0f172a; border:1px solid var(--amber); border-radius:14px; padding:14px 20px; font-size:15px; color:#fde68a; z-index:20; box-shadow:0 12px 40px rgba(0,0,0,.6); }
+    .notes.show { display:block; }
+    .progress { height:5px; background:#1e293b; width:100%; }
+    .progress-bar { height:100%; background:linear-gradient(90deg,var(--cyan),var(--indigo),var(--emerald)); transition:width .25s; }
+    .footer { display:flex; justify-content:space-between; padding:10px 28px; font-size:13px; color:var(--muted); background:#0b1120; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div id="pwGate" style="display:none;position:fixed;inset:0;z-index:9999;background:#070b14;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:100%;max-width:400px;background:#0d1424;border:1px solid #233150;border-radius:20px;padding:32px;text-align:center;">
+      <div style="font-size:12px;font-weight:800;letter-spacing:1.4px;color:#38bdf8;text-transform:uppercase;margin-bottom:8px;">Protected Presentation</div>
+      <h2 style="color:#fff;margin-bottom:10px;font-size:22px;">Enter Access Password</h2>
+      <input id="pwInput" type="password" placeholder="Password..." style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#070b14;color:#fff;font-size:15px;margin-bottom:12px;" />
+      <div id="pwErr" style="color:#fb7185;font-size:13px;min-height:18px;margin-bottom:10px;"></div>
+      <button id="pwBtn" style="width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,#38bdf8,#818cf8);color:#070b14;font-weight:800;font-size:14px;cursor:pointer;">Unlock Slides</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const TARGET = "13f8d5160bd9a485ad7682924924ae4e303b10a22079192e7c5c88eab527aa73";
+      const gate = document.getElementById("pwGate");
+      if (sessionStorage.getItem("calcmastery_unlocked") !== "1") {
+        gate.style.display = "flex";
+        async function check() {
+          const val = document.getElementById("pwInput").value.trim();
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(val));
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+          if (hex === TARGET) { sessionStorage.setItem("calcmastery_unlocked", "1"); gate.style.display = "none"; }
+          else { document.getElementById("pwErr").textContent = "Incorrect password."; }
+        }
+        document.getElementById("pwBtn").onclick = check;
+        document.getElementById("pwInput").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+      }
+    })();
+  </script>
+  <div class="topbar">
+    <div class="brand">CALC &amp; LIN-ALG EXAM MASTERY DECK • 16 SLIDES</div>
+    <div class="controls">
+      <button onclick="prev()">← Prev</button>
+      <span id="counter" style="font-size:13px;color:var(--muted);min-width:60px;text-align:center;">1 / 16</span>
+      <button onclick="next()">Next →</button>
+      <button onclick="toggleNotes()">Notes (N)</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-note="Welcome! Use Left/Right arrows or Space to step through. Every slide maps directly to your 32-point Sample Written Examination.">
+      <span class="badge">Complete Exam Walkthrough • 2 Hours • 32 Points</span>
+      <h1>Calculus &amp; Linear Algebra<br/>Exam Mastery Presentation</h1>
+      <p style="font-size:21px;max-width:780px;margin-bottom:24px;">Step-by-step solutions, visual intuition, examiner rubrics, and point-saving traps for every single question on the exam.</p>
+      <div class="grid2">
+        <div class="card"><h2>What You'll Master</h2><ul><li>Q1: Parametric Linear Systems (8 pts)</li><li>Q2: Complete Piecewise Function Study (15 pts)</li><li>Q3: Definite Integral via IBP (3 pts)</li><li>Q4: Rolle's Theorem Statement &amp; Proofs (6 pts)</li></ul></div>
+        <div class="card highlight"><h2>Recommended Attack Order</h2><ul><li><strong>1st:</strong> Q3 (8 min) → 3 pts banked</li><li><strong>2nd:</strong> Q4 (17 min) → 9 pts banked</li><li><strong>3rd:</strong> Q1 (25 min) → 17 pts banked</li><li><strong>4th:</strong> Q2 (55 min) → 32 pts + 15 min audit</li></ul></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-note="Why Q3 and Q4 first? They are self-contained, fast, and build massive confidence before the 15-point Q2 marathon.">
+      <span class="badge emerald">Exam Pacing Strategy</span>
+      <h1>Two-Hour Time Allocation Blueprint</h1>
+      <table>
+        <thead><tr><th>Order</th><th>Question</th><th>Points</th><th>% of Exam</th><th>Target Time</th><th>Key Output</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Q3: Definite Integral</td><td>3</td><td>9.4%</td><td>00:00 – 00:08</td><td>Exact value box</td></tr>
+          <tr><td>2</td><td>Q4: Rolle's Theorem</td><td>6</td><td>18.8%</td><td>00:08 – 00:25</td><td>Page 3 written answers</td></tr>
+          <tr><td>3</td><td>Q1: Parametric System</td><td>8</td><td>25.0%</td><td>00:25 – 00:50</td><td>Classification table + sets</td></tr>
+          <tr><td>4</td><td>Q2: Function Study</td><td>15</td><td>46.9%</td><td>00:50 – 01:45</td><td>Full study + Page 2 graph</td></tr>
+          <tr><td>5</td><td>Final Audit</td><td>—</td><td>—</td><td>01:45 – 02:00</td><td>Check signs, dots, boxes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-note="Start with Q1: never expand a messy 3x3 determinant when two row subtractions give an instant upper-triangular matrix!">
+      <span class="badge amber">Question 1 • 8 Points • Setup</span>
+      <h1>Parametric Linear System: Instant Reduction</h1>
+      <div class="mathbox">$$\begin{cases} x + y + z = 1 \\ x + ky + z = 2k - 1 \\ x + y + (k+2)z = k \end{cases}$$</div>
+      <div class="grid2">
+        <div class="card"><h2>Step 1: Row Operations</h2><p>Apply $R_2 \leftarrow R_2 - R_1$ and $R_3 \leftarrow R_3 - R_1$:</p><div class="mathbox">$$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & k-1 & 0 & 2(k-1) \\ 0 & 0 & k+1 & k-1 \end{array}\right]$$</div></div>
+        <div class="card highlight"><h2>Instant Determinant</h2><p>Since the matrix is upper-triangular, $\det(A)$ is just the diagonal product:</p><div class="mathbox">$$\det(A) = (k-1)(k+1)$$</div><p>Critical values: <strong>$k = 1$</strong> and <strong>$k = -1$</strong>.</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-note="Golden rule: NEVER divide by (k-1) or (k+1) until you explicitly assume k ≠ 1 and k ≠ -1!">
+      <span class="badge amber">Question 1 • Case 1</span>
+      <h1>Case 1: Unique Solution ($k \neq \pm 1$)</h1>
+      <div class="card">
+        <p>When $k \in \mathbb{R} \setminus \{-1, 1\}$, both pivots $k-1 \neq 0$ and $k+1 \neq 0$, so $\operatorname{rank}(A) = \operatorname{rank}([A|\mathbf{b}]) = 3$.</p>
+        <div class="mathbox">
+          $$y = \frac{2(k-1)}{k-1} = 2, \qquad z = \frac{k-1}{k+1}, \qquad x = 1 - 2 - \frac{k-1}{k+1} = -\frac{2k}{k+1}$$
+        </div>
+        <p style="color:var(--emerald);font-weight:700;text-align:center;">10-Second Sanity Check at $k = 0$: gives $(0, 2, -1)$ → $0+2-1=1$ ✓, $0+0-1=-1$ ✓, $0+2-2=0$ ✓</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-note="Always plug each critical k directly into the reduced matrix and check rank(A) vs rank([A|b]) using Rouché-Capelli.">
+      <span class="badge amber">Question 1 • Critical Cases &amp; Summary Table</span>
+      <h1>Cases 2 &amp; 3: $k = 1$ and $k = -1$</h1>
+      <div class="grid2">
+        <div class="card"><h2>Case 2: $k = 1$ (Infinite Solutions)</h2><div class="mathbox">$$\left[\begin{array}{ccc|c}1&1&1&1\\0&0&0&0\\0&0&2&0\end{array}\right]$$</div><p>$\operatorname{rank}(A)=\operatorname{rank}([A|\mathbf{b}])=2<3$. Let $y = t \in \mathbb{R}$, then $z=0, x=1-t$:</p><p style="color:var(--cyan);font-weight:700;margin-top:8px;">$\{(1-t,\; t,\; 0) : t \in \mathbb{R}\}$</p></div>
+        <div class="card warn"><h2>Case 3: $k = -1$ (No Solution)</h2><div class="mathbox">$$\left[\begin{array}{ccc|c}1&1&1&1\\0&-2&0&-4\\0&0&0&-2\end{array}\right]$$</div><p>Row 3 gives $0 = -2$ (contradiction!). $\operatorname{rank}(A)=2 < 3=\operatorname{rank}([A|\mathbf{b}])$:</p><p style="color:var(--rose);font-weight:700;margin-top:8px;">Solution set: $\varnothing$</p></div>
+      </div>
+      <table>
+        <thead><tr><th>Unique solution</th><th>Infinitely many solutions</th><th>No solution</th></tr></thead>
+        <tbody><tr><td>$k \in \mathbb{R} \setminus \{-1, 1\}$</td><td>$k \in \{1\}$</td><td>$k \in \{-1\}$</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-note="Question 2 is worth 15 out of 32 points — almost half the exam! Stay systematic: Domain → Limits → f' → f'' → Graph.">
+      <span class="badge indigo">Question 2 • 15 Points • Part (a)</span>
+      <h1>Piecewise Function: Domain, Intercepts &amp; Sign</h1>
+      <div class="mathbox">$$f(x) = \begin{cases} x + 1 + \dfrac{1}{x+1}, & x < 0 \\ (2x-1)e^{-x}, & x \ge 0 \end{cases}$$</div>
+      <div class="grid3">
+        <div class="card"><h2>Domain</h2><p>$x+1 \neq 0 \implies$</p><p style="font-size:22px;color:var(--rose);font-weight:800;margin-top:8px;">$D_f = \mathbb{R}\setminus\{-1\}$</p></div>
+        <div class="card"><h2>Intercepts</h2><ul><li>$y$-int ($x=0$, Branch 2): <strong>$(0, -1)$</strong></li><li>$x$-int (Branch 2): <strong>$(\frac{1}{2}, 0)$</strong></li><li>Branch 1 has $(x+1)^2+1>0$ (no roots)</li></ul></div>
+        <div class="card"><h2>Sign of $f(x)$</h2><ul><li>$(-\infty,-1)$: $f < 0$</li><li>$(-1, 0)$: $f > 0$</li><li>$[0, \frac{1}{2})$: $f < 0$</li><li>$(\frac{1}{2}, +\infty)$: $f > 0$</li></ul></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-note="You MUST write explicit limits for both discontinuities AND both infinities to earn all 4 points in Part (b).">
+      <span class="badge indigo">Question 2 • Part (b) • 4 Points</span>
+      <h1>Discontinuities &amp; All Three Asymptotes</h1>
+      <div class="grid2">
+        <div class="card warn"><h2>Discontinuities</h2>
+          <ul>
+            <li><strong>At $x = -1$ (Infinite):</strong> $\lim_{x\to -1^-} f = -\infty$, $\lim_{x\to -1^+} f = +\infty$ → <strong>VA: $x = -1$</strong>.</li>
+            <li><strong>At $x = 0$ (Jump, height 3):</strong> $\lim_{x\to 0^-} f = 2 \neq -1 = f(0) = \lim_{x\to 0^+} f$. Draw <strong>open $\circ$ at $(0,2)$</strong> and <strong>closed $\bullet$ at $(0,-1)$</strong>.</li>
+          </ul>
+        </div>
+        <div class="card highlight"><h2>End-Behavior Asymptotes</h2>
+          <ul>
+            <li><strong>As $x \to -\infty$ (Oblique):</strong> $\lim_{x\to-\infty}[f(x)-(x+1)] = \lim \frac{1}{x+1} = 0$ → <strong>OA: $y = x + 1$</strong> (from below).</li>
+            <li><strong>As $x \to +\infty$ (Horizontal):</strong> $\lim_{x\to+\infty}\frac{2x-1}{e^x} = 0$ (L'Hôpital) → <strong>HA: $y = 0$</strong> (from above).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-note="Watch out for two classic traps: never merge (-2,-1) and (-1,0) across the asymptote, and check x=0 as a local minimum!">
+      <span class="badge indigo">Question 2 • Part (c) • 3 Points</span>
+      <h1>First Derivative, Monotonicity &amp; Local Extrema</h1>
+      <div class="grid2">
+        <div class="card"><h2>Left Branch ($x < 0, x \neq -1$)</h2>
+          <div class="mathbox">$$f'(x) = 1 - \frac{1}{(x+1)^2} = \frac{x(x+2)}{(x+1)^2}$$</div>
+          <ul><li>$f'>0$ on $(-\infty, -2)$ (increasing)</li><li>$f'<0$ on $(-2, -1)$ and $(-1, 0)$ (decreasing)</li><li><strong>Local Max:</strong> $(-2, -2)$</li></ul>
+        </div>
+        <div class="card"><h2>Right Branch ($x > 0$) + Junction</h2>
+          <div class="mathbox">$$f'(x) = (3 - 2x)e^{-x}$$</div>
+          <ul><li>$f'>0$ on $(0, \frac{3}{2})$; $f'<0$ on $(\frac{3}{2}, +\infty)$</li><li><strong>Local Max:</strong> $(\frac{3}{2}, 2e^{-3/2}) \approx (1.5, 0.45)$</li><li><strong>Bonus Local Min:</strong> $(0, -1)$ since $f(x) > -1$ on both sides near $0$!</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-note="Never call x = -1 an inflection point! An inflection point MUST belong to the domain of f.">
+      <span class="badge indigo">Question 2 • Part (d) • 3 Points</span>
+      <h1>Second Derivative, Concavity &amp; Inflection Point</h1>
+      <div class="grid2">
+        <div class="card"><h2>Left Branch ($x < 0, x \neq -1$)</h2>
+          <div class="mathbox">$$f''(x) = \frac{2}{(x+1)^3}$$</div>
+          <ul><li>$(-\infty, -1)$: $f''<0$ (Concave Down $\cap$)</li><li>$(-1, 0)$: $f''>0$ (Concave Up $\cup$)</li><li><strong>No IP at $x=-1$</strong> because $-1 \notin D_f$!</li></ul>
+        </div>
+        <div class="card highlight"><h2>Right Branch ($x > 0$)</h2>
+          <div class="mathbox">$$f''(x) = (2x - 5)e^{-x}$$</div>
+          <ul><li>$(0, \frac{5}{2})$: $f''<0$ (Concave Down $\cap$)</li><li>$(\frac{5}{2}, +\infty)$: $f''>0$ (Concave Up $\cup$)</li><li><strong>Inflection Point:</strong> $(\frac{5}{2}, 4e^{-5/2}) \approx (2.5, 0.33)$</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-note="This is the exact graph you should draw on Page 2 of the exam booklet. Every asymptote is dashed, every key point labeled.">
+      <span class="badge indigo">Question 2 • Part (e) • 2 Points</span>
+      <h1>Master Sketch for Page 2 of the Exam</h1>
+      <div class="card" style="text-align:center;">
+        <svg viewBox="0 0 760 360" style="width:100%;max-height:360px;">
+          <line x1="20" y1="180" x2="740" y2="180" stroke="#475569" stroke-width="1.5"/>
+          <line x1="380" y1="15" x2="380" y2="345" stroke="#475569" stroke-width="1.5"/>
+          <!-- VA x=-1 (scale: 60px per unit x, 40px per unit y) -->
+          <line x1="320" y1="15" x2="320" y2="345" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 5"/>
+          <!-- OA y=x+1 -->
+          <line x1="80" y1="340" x2="380" y2="140" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+          <!-- Left branch x<-1 -->
+          <path d="M 80 347 Q 200 280 260 260 Q 295 270 308 345" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+          <!-- Mid branch -1<x<0 -->
+          <path d="M 332 20 Q 345 90 380 100" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+          <!-- Right branch x>=0 -->
+          <path d="M 380 220 C 410 180 445 162 470 162 C 505 162 530 167 560 171 C 620 177 680 179 735 180" fill="none" stroke="#34d399" stroke-width="3.5"/>
+          <!-- Key points -->
+          <circle cx="380" cy="100" r="5.5" fill="#080c17" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="380" cy="220" r="5.5" fill="#34d399"/>
+          <circle cx="260" cy="260" r="5.5" fill="#fbbf24"/>
+          <circle cx="410" cy="180" r="4.5" fill="#f8fafc"/>
+          <circle cx="470" cy="162" r="5.5" fill="#fbbf24"/>
+          <circle cx="530" cy="167" r="5.5" fill="#818cf8"/>
+          <text x="326" y="34" fill="#fb7185" font-size="13" font-weight="700">VA: x = −1</text>
+          <text x="115" y="290" fill="#fbbf24" font-size="13" font-weight="700">OA: y = x + 1</text>
+          <text x="200" y="248" fill="#fbbf24" font-size="13" font-weight="700">Max (−2, −2)</text>
+          <text x="390" y="104" fill="#38bdf8" font-size="13">(0, 2) open</text>
+          <text x="390" y="228" fill="#34d399" font-size="13">(0, −1) Min ●</text>
+          <text x="455" y="148" fill="#fbbf24" font-size="13" font-weight="700">Max (1.5, 0.45)</text>
+          <text x="535" y="155" fill="#818cf8" font-size="13" font-weight="700">IP (2.5, 0.33)</text>
+          <text x="640" y="198" fill="#34d399" font-size="13" font-weight="700">HA: y = 0</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-note="Q3 is a 3-point gift! Use LIATE to pick u = x and dv = cos(x) dx, and ALWAYS check your minus signs.">
+      <span class="badge emerald">Question 3 • 3 Points • Integration by Parts</span>
+      <h1>Definite Integral: $\int_0^{\pi/2} x \cos x\, dx$</h1>
+      <div class="grid2">
+        <div class="card"><h2>LIATE Choice</h2>
+          <p><strong>A</strong>lgebraic ($x$) beats <strong>T</strong>rig ($\cos x$):</p>
+          <div class="mathbox">$$u = x \implies du = dx$$ $$dv = \cos x\, dx \implies v = \sin x$$</div>
+        </div>
+        <div class="card highlight"><h2>Evaluation</h2>
+          <div class="mathbox">$$\Big[x\sin x\Big]_0^{\pi/2} - \int_0^{\pi/2}\sin x\,dx = \frac{\pi}{2} - \Big[-\cos x\Big]_0^{\pi/2}$$</div>
+          <p style="font-size:26px;font-weight:800;color:var(--emerald);text-align:center;margin-top:10px;">Exact Value = $\dfrac{\pi}{2} - 1$</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-note="Never write a decimal in the Q3 box! And differentiate your antiderivative x sin(x) + cos(x) to be 100% sure.">
+      <span class="badge emerald">Question 3 • Verification &amp; Common Traps</span>
+      <h1>30-Second Verification Trick for Any Integral</h1>
+      <div class="card">
+        <ul>
+          <li><strong>Antiderivative Check:</strong> $\dfrac{d}{dx}(x\sin x + \cos x) = \sin x + x\cos x - \sin x = x\cos x$ ✓</li>
+          <li><strong>Sign Check:</strong> On $[0, \pi/2]$, $x \ge 0$ and $\cos x \ge 0$, so the area MUST be positive: $\frac{\pi}{2} - 1 \approx 0.571 > 0$ ✓</li>
+          <li><strong>#1 Trap:</strong> Writing $\int \sin x\, dx = +\cos x$ instead of $-\cos x$ (yields wrong answer $\frac{\pi}{2} + 1$).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-note="Memorize this statement word-for-word. Closed [a,b] for continuity, open (a,b) for differentiability, open (a,b) for c!">
+      <span class="badge">Question 4 • Part (a) • 2 Points</span>
+      <h1>Rolle's Theorem — Exact Statement</h1>
+      <div class="card highlight">
+        <p style="font-size:20px;margin-bottom:14px;">Let $f: [a, b] \to \mathbb{R}$ ($a < b$) satisfy:</p>
+        <ul>
+          <li><strong>H1:</strong> $f$ is continuous on the <strong>closed</strong> interval $[a, b]$.</li>
+          <li><strong>H2:</strong> $f$ is differentiable on the <strong>open</strong> interval $(a, b)$.</li>
+          <li><strong>H3:</strong> $f(a) = f(b)$.</li>
+        </ul>
+        <div class="mathbox" style="margin-top:18px;color:var(--emerald);font-weight:800;">Then $\exists\, c \in (a, b)$ such that $f'(c) = 0$.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide" data-note="Keep your Part (b) example super simple: a parabola with obvious roots like x^2 - 4x + 3 on [1, 3].">
+      <span class="badge">Question 4 • Part (b) • 2 Points</span>
+      <h1>Valid Example &amp; Full Verification</h1>
+      <div class="card">
+        <h2>Pick: $f(x) = x^2 - 4x + 3$ on $[1, 3]$</h2>
+        <ul>
+          <li><strong>Continuity on $[1, 3]$:</strong> $f$ is a polynomial, hence continuous everywhere on $\mathbb{R}$, so on $[1, 3]$. ✓</li>
+          <li><strong>Differentiability on $(1, 3)$:</strong> $f$ is a polynomial, hence differentiable everywhere with $f'(x) = 2x - 4$. ✓</li>
+          <li><strong>Equal endpoints:</strong> $f(1) = 1 - 4 + 3 = 0$ and $f(3) = 9 - 12 + 3 = 0 \implies f(1) = f(3)$. ✓</li>
+          <li><strong>Conclusion point:</strong> $f'(c) = 2c - 4 = 0 \implies \mathbf{c = 2 \in (1, 3)}$. ✓</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide" data-note="In Part (c), examiners require you to verify ALL THREE hypotheses — showing two HOLD and exactly ONE FAILS!">
+      <span class="badge rose">Question 4 • Part (c) • 2 Points</span>
+      <h1>Bulletproof Counterexample: $f(x) = |x|$ on $[-1, 1]$</h1>
+      <div class="grid2">
+        <div class="card warn"><h2>Hypothesis Audit</h2>
+          <ul>
+            <li><strong>H1 (Continuous on $[-1, 1]$):</strong> HOLDS ✓</li>
+            <li><strong>H3 ($f(-1) = 1 = f(1)$):</strong> HOLDS ✓</li>
+            <li><strong>H2 (Differentiable on $(-1, 1)$):</strong> <strong>FAILS</strong> at $x = 0$ (left slope $-1 \neq +1$ right slope) ✗</li>
+          </ul>
+        </div>
+        <div class="card"><h2>Why Conclusion is False</h2>
+          <p>$f'(x) = -1$ on $(-1, 0)$, $f'(x) = +1$ on $(0, 1)$, and $f'(0)$ does not exist. Therefore there is <strong>NO</strong> $c \in (-1, 1)$ with $f'(c) = 0$.</p>
+          <p style="margin-top:12px;color:var(--muted);font-size:15px;"><em>Bonus:</em> Want continuity to fail instead? Use $f(x) = x$ on $[0,1)$, $f(1)=0$.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide" data-note="You now have every tool to score 30-32/32! Head into the Interactive Web App to test yourself on Mock Exam B.">
+      <span class="badge emerald">Final Exam-Day Checklist</span>
+      <h1>You Are Ready to Ace This Exam!</h1>
+      <div class="grid2">
+        <div class="card highlight"><h2>Before Handing In Your Booklet</h2>
+          <ul>
+            <li>Q1: Summary table filled in? Tested $k=0$?</li>
+            <li>Q2: Dashed asymptotes, open/closed dots at $x=0$, key points labeled?</li>
+            <li>Q3: Exact value $\frac{\pi}{2} - 1$ in the box?</li>
+            <li>Q4: Closed $[a,b]$ &amp; open $(a,b)$ written accurately?</li>
+          </ul>
+        </div>
+        <div class="card"><h2>Next Steps in Your Study Suite</h2>
+          <ul>
+            <li>Watch both narrated <strong>Remotion Masterclass Videos</strong></li>
+            <li>Explore the <strong>4 Interactive Labs</strong> in the Web App</li>
+            <li>Complete the <strong>Timed 2-Hour Mock Exam B</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="notes" id="notesBox"></div>
+  <div class="progress"><div class="progress-bar" id="pbar" style="width:6.25%"></div></div>
+  <div class="footer">
+    <span>Keyboard: ← / → or Space to navigate • N for speaker notes</span>
+    <span>Calculus &amp; Linear Algebra Exam Mastery Suite</span>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let idx = 0, showNotes = false;
+    const counter = document.getElementById('counter');
+    const pbar = document.getElementById('pbar');
+    const notesBox = document.getElementById('notesBox');
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      pbar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      notesBox.textContent = 'Speaker Note: ' + (slides[idx].dataset.note || '');
+    }
+    function next() { if (idx < slides.length - 1) { idx++; update(); } }
+    function prev() { if (idx > 0) { idx--; update(); } }
+    function toggleNotes() { showNotes = !showNotes; notesBox.classList.toggle('show', showNotes); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+    });
+    update();
+  </script>
+</body>
+</html>
